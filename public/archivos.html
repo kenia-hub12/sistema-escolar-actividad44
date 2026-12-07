@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sube, consulta y descarga documentos del sistema escolar">
+  <title>Archivos | Sistema escolar</title>
+  <link rel="stylesheet" href="/archivos.css">
+  <script src="/archivos.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/login.html" aria-label="Sistema escolar, inicio">
+      <span class="brand-mark">S</span>
+      <span>Sistema escolar <small>Archivos compartidos</small></span>
+    </a>
+    <div class="account-area">
+      <span class="account-chip"><span class="status-dot"></span><span id="identidad">Verificando sesión…</span></span>
+      <a class="button button-soft" id="enlace-admin" href="/admin.html" hidden>Administración</a>
+      <button type="button" class="button button-quiet" id="btn-logout">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">BIBLIOTECA DEL SISTEMA</p>
+        <h1>Archivos <span>compartidos</span></h1>
+        <p class="subtitle">Consulta los materiales disponibles y descarga una copia cuando la necesites.</p>
+      </div>
+      <div class="hero-badge" aria-hidden="true"><span>✦</span><small>Documentos<br>del curso</small></div>
+    </section>
+
+    <div id="alerta" class="alert" role="status" aria-live="polite" hidden></div>
+
+    <section class="card upload-card" id="seccion-subir" aria-labelledby="subir-titulo" hidden>
+      <div class="card-heading">
+        <div class="icon-bubble" aria-hidden="true">＋</div>
+        <div>
+          <p class="eyebrow">COMPARTIR MATERIAL</p>
+          <h2 id="subir-titulo">Subir un archivo</h2>
+          <p class="muted">El archivo se guardará de forma privada en el servidor.</p>
+        </div>
+      </div>
+      <form id="formulario-subida">
+        <label class="drop-zone" for="archivo">
+          <span class="upload-icon" aria-hidden="true">↑</span>
+          <strong id="nombre-seleccionado">Elige un archivo de tu dispositivo</strong>
+          <span>o arrástralo aquí · máximo 10 MB</span>
+          <input type="file" id="archivo" name="archivo" required accept=".pdf,.png,.jpg,.jpeg,.gif,.txt,.csv,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip">
+        </label>
+        <p class="file-rules">Permitidos: PDF, imágenes, TXT, CSV, Word, Excel, PowerPoint y ZIP.</p>
+        <div class="form-actions">
+          <span class="muted" id="tamano-seleccionado">No se ha seleccionado ningún archivo.</span>
+          <button class="button button-primary" id="btn-subir" type="submit">Subir archivo</button>
+        </div>
+        <div class="progress-track" id="progreso" hidden><span></span></div>
+      </form>
+    </section>
+
+    <section class="card files-card" aria-labelledby="archivos-titulo">
+      <div class="card-heading list-heading">
+        <div>
+          <p class="eyebrow">MATERIALES DISPONIBLES</p>
+          <h2 id="archivos-titulo">Archivos del sistema</h2>
+          <p class="muted" id="contador">Cargando archivos…</p>
+        </div>
+        <button type="button" class="button button-soft" id="btn-actualizar">Actualizar lista</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Archivo</th><th>Tamaño</th><th>Fecha</th><th>Subido por</th><th class="action-column">Descarga</th></tr></thead>
+          <tbody id="lista-archivos"><tr><td colspan="5" class="empty-cell">Cargando…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="privacy-note"><span aria-hidden="true">♡</span> Los archivos requieren una sesión activa para verlos o descargarlos.</p>
+    </section>
+    <footer class="page-footer">Sistema escolar <span>·</span> Archivos almacenados fuera de la carpeta pública</footer>
+  </main>
+</body>
+</html>

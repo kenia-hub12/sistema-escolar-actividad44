@@ -1,0 +1,151 @@
+/* Estilos exclusivos de login; no reemplaza el styles.css del Sistema Escolar. */
+.login-card {
+  width: min(100% - 32px, 430px);
+  margin: clamp(24px, 7vh, 72px) auto;
+  padding: 34px;
+  border: 1px solid var(--color-borde, #d1d5db);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 36px rgba(85, 67, 150, 0.14);
+  color: #29334d;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.brand-mark {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--color-primario, #ff75dc);
+  color: #fff;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.login-card .eyebrow {
+  margin: 24px 0 6px;
+  color: var(--color-oscuro, #c56eff);
+  font: 700 12px/1.4 system-ui, sans-serif;
+  letter-spacing: 0.12em;
+}
+
+.login-card h1 {
+  margin: 0;
+  color: #26324a;
+  font: 750 clamp(28px, 7vw, 34px)/1.2 system-ui, sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.login-card .intro {
+  margin: 10px 0 26px;
+  color: #6685be;
+  font: 15px/1.55 system-ui, sans-serif;
+}
+
+#form-login {
+  display: grid;
+  gap: 17px;
+}
+
+#form-login .field {
+  display: grid;
+  gap: 7px;
+}
+
+#form-login label {
+  color: #29334d;
+  font: 650 14px/1.4 system-ui, sans-serif;
+}
+
+#form-login input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 13px;
+  border: 1px solid var(--color-borde, #d1d5db);
+  border-radius: 9px;
+  color: #29334d;
+  background: #fff;
+  font: 15px system-ui, sans-serif;
+}
+
+#form-login input:focus-visible {
+  outline: 3px solid rgba(197, 110, 255, 0.2);
+  border-color: var(--color-oscuro, #c56eff);
+}
+
+#form-login button,
+#btn-logout {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 2px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--color-primario, #ff75dc);
+  color: #fff;
+  font: 700 15px system-ui, sans-serif;
+  cursor: pointer;
+}
+
+#form-login button:hover:not(:disabled),
+#btn-logout:hover:not(:disabled) {
+  background: var(--color-oscuro, #c56eff);
+}
+
+#form-login button:disabled,
+#btn-logout:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.login-card .message {
+  min-height: 22px;
+  margin: 0;
+  color: #6b7280;
+  font: 14px/1.5 system-ui, sans-serif;
+}
+
+.login-card .message.error {
+  color: #991b1b;
+}
+
+.login-card .message.success,
+.login-card .session-panel {
+  color: #166534;
+}
+
+.login-card .message.info {
+  color: #53627a;
+}
+
+.session-panel {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+  font: 14px/1.5 system-ui, sans-serif;
+}
+
+.session-panel[hidden] {
+  display: none;
+}
+
+#btn-logout {
+  background: #c03952;
+}
+
+#btn-logout:hover:not(:disabled) {
+  background: #9f2d43;
+}
+
+.login-card .security-note {
+  margin: 16px 0 0;
+  color: #848b98;
+  font: 12px/1.5 system-ui, sans-serif;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 27px 22px;
+  }
+}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Inicio de sesión del sistema escolar">
+  <title>Iniciar sesión</title>
+  <link rel="stylesheet" href="/login.css">
+  <script src="/login.js" defer></script>
+</head>
+<body>
+  <main class="login-card">
+    <div class="brand-mark" aria-hidden="true">S</div>
+    <p class="eyebrow">SISTEMA ESCOLAR</p>
+    <h1>Iniciar sesión</h1>
+    <p class="intro">Ingresa tus credenciales para continuar.</p>
+
+    <form id="form-login" novalidate>
+      <div class="field">
+        <label for="usuario">Usuario</label>
+        <input type="text" id="usuario" name="usuario"
+               autocomplete="username" maxlength="128" required>
+      </div>
+
+      <div class="field">
+        <label for="contrasena">Contraseña</label>
+        <input type="password" id="contrasena" name="contrasena"
+               autocomplete="current-password" maxlength="256" required>
+      </div>
+
+      <button type="submit" id="btn-login">Iniciar sesión</button>
+      <p id="login-mensaje" class="message" role="status" aria-live="polite"></p>
+    </form>
+
+    <section id="session-panel" class="session-panel" hidden aria-live="polite">
+      <p id="session-state"></p>
+      <button type="button" id="btn-logout">Cerrar sesión</button>
+    </section>
+
+    <p class="security-note">No compartas tu contraseña con otras personas.</p>
+  </main>
+</body>
+</html>

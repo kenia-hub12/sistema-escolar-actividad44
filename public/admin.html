@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Panel para administrar usuarios del sistema escolar">
+  <title>Administración de usuarios</title>
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/admin.html" aria-label="Panel administrativo">
+      <span class="brand-mark">S</span>
+      <span>Sistema escolar <small>Administración</small></span>
+    </a>
+    <div class="account-area">
+      <span class="admin-chip"><span class="status-dot"></span><span id="admin-nombre">Verificando sesión…</span></span>
+      <button type="button" class="button button-quiet" id="btn-logout">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navegación del panel">
+      <p class="sidebar-label">ADMINISTRACIÓN</p>
+      <a href="#usuarios" class="nav-link active"><span class="nav-icon">▦</span> Usuarios</a>
+      <a href="/archivos.html" class="nav-link"><span class="nav-icon">↥</span> Archivos</a>
+      <div class="sidebar-note">
+        <span class="shield" aria-hidden="true">✓</span>
+        <p>Las operaciones se validan en el servidor según tu sesión de administrador.</p>
+      </div>
+    </aside>
+
+    <main class="main-content" id="usuarios">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">CONTROL DE ACCESO</p>
+          <h1>Usuarios</h1>
+          <p class="subtitle">Registra y administra las cuentas del sistema.</p>
+        </div>
+        <button type="button" class="button button-primary" id="btn-nuevo"><span aria-hidden="true">＋</span> Nuevo usuario</button>
+      </div>
+
+      <div id="alerta" class="alert" role="status" aria-live="polite" hidden></div>
+
+      <section class="card" aria-labelledby="list-title">
+        <div class="card-heading">
+          <div>
+            <h2 id="list-title">Directorio de usuarios</h2>
+            <p id="contador" class="muted">Cargando usuarios…</p>
+          </div>
+          <div class="toolbar">
+            <label class="search-box" for="busqueda">
+              <span aria-hidden="true">⌕</span>
+              <input type="search" id="busqueda" placeholder="Buscar nombre, usuario o rol" autocomplete="off">
+            </label>
+            <button type="button" class="button button-secondary" id="btn-actualizar">Actualizar</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table id="tabla-usuarios">
+            <thead>
+              <tr><th>Nombre</th><th>Usuario</th><th>Rol</th><th class="actions-heading">Acciones</th></tr>
+            </thead>
+            <tbody id="usuarios-body">
+              <tr><td colspan="4" class="empty-cell">Cargando…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card form-card" id="form-card" hidden aria-labelledby="form-titulo">
+        <div class="card-heading form-heading">
+          <div>
+            <p class="eyebrow">CUENTA</p>
+            <h2 id="form-titulo">Nuevo usuario</h2>
+          </div>
+          <button type="button" class="icon-button" id="btn-cerrar-form" aria-label="Cerrar formulario">×</button>
+        </div>
+        <form id="formulario-usuario" autocomplete="off">
+          <div class="form-grid">
+            <div class="field">
+              <label for="form-nombre">Nombre completo <span>*</span></label>
+              <input type="text" id="form-nombre" maxlength="120" required>
+            </div>
+            <div class="field">
+              <label for="form-usuario">Nombre de usuario <span>*</span></label>
+              <input type="text" id="form-usuario" maxlength="128" required>
+              <small>Sin espacios. No se puede cambiar al editar.</small>
+            </div>
+            <div class="field">
+              <label for="form-contrasena">Contraseña <span id="password-required">*</span></label>
+              <input type="password" id="form-contrasena" maxlength="256" autocomplete="new-password">
+              <small id="password-help">Obligatoria al crear. En edición, dejar vacía para conservarla.</small>
+            </div>
+            <div class="field">
+              <label for="form-rol">Rol <span>*</span></label>
+              <select id="form-rol" required>
+                <option value="alumno">Alumno</option>
+                <option value="maestro">Maestro</option>
+                <option value="admin">Administrador</option>
+              </select>
+            </div>
+            <div class="field role-field" data-roles="alumno">
+              <label for="form-matricula">Matrícula</label>
+              <input type="text" id="form-matricula" maxlength="80">
+            </div>
+            <div class="field role-field" data-roles="alumno">
+              <label for="form-carrera">Carrera</label>
+              <input type="text" id="form-carrera" maxlength="120">
+            </div>
+            <div class="field role-field" data-roles="maestro">
+              <label for="form-especialidad">Especialidad</label>
+              <input type="text" id="form-especialidad" maxlength="120">
+            </div>
+            <div class="field role-field" data-roles="maestro">
+              <label for="form-numero-empleado">Número de empleado</label>
+              <input type="text" id="form-numero-empleado" maxlength="80">
+            </div>
+            <div class="field role-field" data-roles="admin">
+              <label for="form-departamento">Departamento</label>
+              <input type="text" id="form-departamento" maxlength="120">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="button button-secondary" id="btn-cancelar">Cancelar</button>
+            <button type="submit" class="button button-primary" id="btn-guardar">Registrar usuario</button>
+          </div>
+        </form>
+      </section>
+
+      <footer class="page-footer">Sistema escolar <span>·</span> Panel protegido por autorización de roles</footer>
+    </main>
+  </div>
+</body>
+</html>

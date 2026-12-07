@@ -1,0 +1,28 @@
+# Archivos compilados
+build/
+*.o
+*.obj
+*.exe
+servidor
+servidor.exe
+
+# Bases de datos locales
+data/*.db
+data/*.db-*
+data/*.sqlite
+data/*.sqlite3
+
+# Archivos cargados por usuarios; conserva el marcador de la carpeta
+data/uploads/*
+!data/uploads/.gitkeep
+
+# Configuración local o secretos
+.env
+.env.*
+!.env.example
+
+# Configuración del editor y del sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
