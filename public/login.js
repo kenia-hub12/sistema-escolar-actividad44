@@ -6,6 +6,17 @@ const mensaje = document.querySelector('#login-mensaje');
 const panelSesion = document.querySelector('#session-panel');
 const estadoSesion = document.querySelector('#session-state');
 const botonLogout = document.querySelector('#btn-logout');
+const botonMostrarContrasena = document.querySelector('#toggle-password');
+
+botonMostrarContrasena.addEventListener('click', () => {
+  const estaVisible = contrasenaInput.type === 'text';
+
+  contrasenaInput.type = estaVisible ? 'password' : 'text';
+  botonMostrarContrasena.textContent = estaVisible
+    ? 'Mostrar contraseña'
+    : 'Ocultar contraseña';
+  botonMostrarContrasena.setAttribute('aria-pressed', String(!estaVisible));
+});
 
 function mostrarSesion(perfil) {
   formLogin.hidden = true;
