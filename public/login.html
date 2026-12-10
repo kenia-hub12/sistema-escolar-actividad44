@@ -5,12 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Inicio de sesión del sistema escolar">
   <title>Iniciar sesión</title>
-  <link rel="stylesheet" href="/login.css">
-  <script src="/login.js" defer></script>
+  <link rel="stylesheet" href="login.css">
+  <script src="login.js" defer></script>
 </head>
 <body>
   <main class="login-card">
-    <div class="brand-mark" aria-hidden="true">S</div>
     <p class="eyebrow">SISTEMA ESCOLAR</p>
     <h1>Iniciar sesión</h1>
     <p class="intro">Ingresa tus credenciales para continuar.</p>
@@ -27,6 +26,9 @@
         <input type="password" id="contrasena" name="contrasena"
                autocomplete="current-password" maxlength="256" required>
       </div>
+      <button type="button" id="toggle-password" class="password-toggle"
+        aria-controls="contrasena" aria-pressed="false"> Mostrar contraseña
+      </button>
 
       <button type="submit" id="btn-login">Iniciar sesión</button>
       <p id="login-mensaje" class="message" role="status" aria-live="polite"></p>
