@@ -149,3 +149,19 @@
     padding: 27px 22px;
   }
 }
+
+#form-login .password-toggle {
+  width: fit-content;
+  min-height: auto;
+  margin: -8px 0 0;
+  padding: 4px 0;
+  background: transparent;
+  color: var(--color-oscuro, #7c5cc4);
+  font: 600 13px system-ui, sans-serif;
+  text-align: left;
+}
+
+#form-login .password-toggle:hover:not(:disabled) {
+  background: transparent;
+  text-decoration: underline;
+}
